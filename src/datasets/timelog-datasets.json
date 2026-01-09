@@ -1,0 +1,76 @@
+{
+  "officeTiming": {
+    "start": "10:00",
+    "end": "19:00"
+  },
+
+  "rules": {
+    "maxContinuousSittingMinutes": 120,
+    "shortBreakRule": "3 minutes break after every 45 minutes",
+    "longBreakRule": "5 minutes break after every 2 hours",
+    "fullDayHours": 8,
+    "halfDayHours": 5,
+    "workingDaysInMonth": 30
+  },
+
+  "datasets": {
+    "1": {
+      "type": "FULL_DAY",
+      "description": "Full working day with regular short and long breaks",
+      "logs": [
+        { "in": "10:00", "out": "10:45" },
+        { "in": "10:48", "out": "11:33" },
+        { "in": "11:38", "out": "12:23" },
+
+        { "in": "12:28", "out": "14:00" },
+
+        { "in": "14:05", "out": "15:50" },
+
+        { "in": "15:55", "out": "17:40" },
+
+        { "in": "17:45", "out": "19:00" }
+      ]
+    },
+
+    "2": {
+      "type": "HALF_DAY",
+      "description": "Half working day where total hours are around half day threshold",
+      "logs": [
+        { "in": "10:00", "out": "10:45" },
+        { "in": "10:48", "out": "11:33" },
+        { "in": "11:38", "out": "12:23" },
+        { "in": "12:28", "out": "13:00" }
+      ]
+    },
+
+    "3": {
+      "type": "MORE_THAN_8_HOURS",
+      "description": "Extended working day with total login time more than 8 hours",
+      "logs": [
+        { "in": "09:50", "out": "11:00" },
+        { "in": "11:05", "out": "12:30" },
+
+        { "in": "12:40", "out": "14:30" },
+
+        { "in": "14:35", "out": "16:30" },
+
+        { "in": "16:35", "out": "18:30" },
+
+        { "in": "18:35", "out": "19:15" }
+      ]
+    },
+
+    "4": {
+      "type": "LESS_THAN_8_HOURS",
+      "description": "Working hours less than required, considered as leave",
+      "logs": [
+        { "in": "10:30", "out": "11:30" },
+        { "in": "11:40", "out": "12:30" },
+
+        { "in": "13:30", "out": "14:30" },
+
+        { "in": "15:00", "out": "16:00" }
+      ]
+    }
+  }
+}
