@@ -11,7 +11,7 @@ async function bootstrap(): Promise<void> {
     allowedHeaders: 'Content-Type, Authorization',
   });
 
-  await app.listen(3000);
+  await app.listen(process.env.PORT || 3000);
 }
 
 // eslint-safe startup

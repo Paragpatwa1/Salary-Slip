@@ -8,6 +8,8 @@ import { TimeLogController } from './timelog.controller';
   imports: [TypeOrmModule.forFeature([TimeLog])],
   providers: [TimeLogService],
   controllers: [TimeLogController],
+
+  // 🔥 THIS LINE WAS MISSING
   exports: [TimeLogService],
 })
 export class TimeLogModule {}

@@ -5,12 +5,12 @@ import { TimeLogService } from './timelog.service';
 export class TimeLogController {
   constructor(private readonly service: TimeLogService) {}
 
-  // GET /timelog/generate/:employeeId/:type
-  @Get('generate/:employeeId/:type')
+  // GET /timelog/generate/:employeeId/:datasetId
+  @Get('generate/:employeeId/:datasetId')
   generate(
-    @Param('employeeId') employeeId: number,
-    @Param('type') type: number,
+    @Param('employeeId') employeeId: string,
+    @Param('datasetId') datasetId: string,
   ) {
-    return this.service.generateDataset(Number(employeeId), Number(type));
+    return this.service.generateDataset(Number(employeeId), Number(datasetId));
   }
 }

@@ -6,6 +6,7 @@ import { EmployeeModule } from './employee/employee.module';
 import { TimeLogModule } from './timelog/timelog.module';
 import { SalaryModule } from './salary/salary.module';
 import { AttendanceModule } from './attendance/attendance.module';
+import { DatasetModule } from './datasets/dataset.module';
 
 @Module({
   imports: [
@@ -14,15 +15,15 @@ import { AttendanceModule } from './attendance/attendance.module';
     TypeOrmModule.forRoot({
       type: 'postgres',
 
-      // Cloud DB
+      // Cloud
       url: process.env.DATABASE_URL,
 
-      // Local DB fallback
-      host: process.env.DB_HOST,
-      port: Number(process.env.DB_PORT),
-      username: process.env.DB_USERNAME,
-      password: process.env.DB_PASSWORD,
-      database: process.env.DB_NAME,
+      // Local fallback
+      host: process.env.DATABASE_URL ? undefined : process.env.DB_HOST,
+      port: process.env.DATABASE_URL ? undefined : Number(process.env.DB_PORT),
+      username: process.env.DATABASE_URL ? undefined : process.env.DB_USERNAME,
+      password: process.env.DATABASE_URL ? undefined : process.env.DB_PASSWORD,
+      database: process.env.DATABASE_URL ? undefined : process.env.DB_NAME,
 
       autoLoadEntities: true,
       synchronize: true,
@@ -34,6 +35,7 @@ import { AttendanceModule } from './attendance/attendance.module';
     TimeLogModule,
     AttendanceModule,
     SalaryModule,
+    DatasetModule, // 🔥 THIS enables /datasets
   ],
 })
 export class AppModule {}

@@ -39,7 +39,6 @@ export class TimeLogService {
       'datasets',
       'timelog-datasets.json',
     );
-
     const file = fs.readFileSync(filePath, 'utf-8');
     return JSON.parse(file) as DatasetFile;
   }
@@ -53,7 +52,7 @@ export class TimeLogService {
 
   async generateDataset(employeeId: number, type: number) {
     const data = this.loadDatasets();
-    const dataset: Dataset | undefined = data.datasets[type];
+    const dataset = data.datasets[type];
 
     if (!dataset) {
       throw new Error('Invalid dataset type');
@@ -79,6 +78,11 @@ export class TimeLogService {
     }
 
     return this.repo.save(allLogs);
+  }
+
+  // 🔥 NEW
+  async clearEmployeeLogs(employeeId: number) {
+    await this.repo.delete({ eid: employeeId });
   }
 
   async getTotalWorkedHours(eid: number) {
