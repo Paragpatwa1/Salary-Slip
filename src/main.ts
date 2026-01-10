@@ -1,16 +1,18 @@
 import { NestFactory } from '@nestjs/core';
 import { AppModule } from './app.module';
 
-async function bootstrap() {
+async function bootstrap(): Promise<void> {
   const app = await NestFactory.create(AppModule);
 
-  // ✅ ENABLE CORS (IMPORTANT)
   app.enableCors({
     origin: 'http://localhost:5173',
+    credentials: true,
     methods: 'GET,POST,PUT,DELETE',
     allowedHeaders: 'Content-Type, Authorization',
   });
 
   await app.listen(3000);
 }
-bootstrap();
+
+// eslint-safe startup
+void bootstrap();

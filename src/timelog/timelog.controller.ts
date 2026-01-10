@@ -1,15 +1,16 @@
-import { Controller, Post, Param, Body } from '@nestjs/common';
+import { Controller, Get, Param } from '@nestjs/common';
 import { TimeLogService } from './timelog.service';
 
 @Controller('timelog')
 export class TimeLogController {
   constructor(private readonly service: TimeLogService) {}
 
-  @Post('generate/:type')
+  // GET /timelog/generate/:employeeId/:type
+  @Get('generate/:employeeId/:type')
   generate(
-    @Param('type') type: string,
-    @Body('employeeId') employeeId: number,
+    @Param('employeeId') employeeId: number,
+    @Param('type') type: number,
   ) {
-    return this.service.generateDataset(employeeId, Number(type));
+    return this.service.generateDataset(Number(employeeId), Number(type));
   }
 }

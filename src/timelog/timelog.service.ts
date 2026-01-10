@@ -5,6 +5,26 @@ import { TimeLog } from './timelog.entity';
 import * as fs from 'fs';
 import * as path from 'path';
 
+interface TimeRange {
+  in: string;
+  out: string;
+}
+
+interface Dataset {
+  type: string;
+  description: string;
+  logs: TimeRange[];
+}
+
+interface Rules {
+  workingDaysInMonth: number;
+}
+
+interface DatasetFile {
+  rules: Rules;
+  datasets: Record<number, Dataset>;
+}
+
 @Injectable()
 export class TimeLogService {
   constructor(
@@ -12,8 +32,7 @@ export class TimeLogService {
     private readonly repo: Repository<TimeLog>,
   ) {}
 
-  // 🔹 JSON file load karne ke liye
-  private loadDatasets() {
+  private loadDatasets(): DatasetFile {
     const filePath = path.join(
       process.cwd(),
       'src',
@@ -22,39 +41,46 @@ export class TimeLogService {
     );
 
     const file = fs.readFileSync(filePath, 'utf-8');
-    return JSON.parse(file);
+    return JSON.parse(file) as DatasetFile;
   }
 
-  // 🔹 "10:45" → Date object
-  private createDate(time: string): Date {
-    const date = new Date();
+  private createDateForDay(baseDate: Date, time: string): Date {
     const [hour, minute] = time.split(':').map(Number);
-
+    const date = new Date(baseDate);
     date.setHours(hour, minute, 0, 0);
     return date;
   }
 
-  // 🔹 JSON based dataset insert
   async generateDataset(employeeId: number, type: number) {
     const data = this.loadDatasets();
+    const dataset: Dataset | undefined = data.datasets[type];
 
-    const dataset = data.datasets[type];
     if (!dataset) {
       throw new Error('Invalid dataset type');
     }
 
-    const logs: TimeLog[] = dataset.logs.map((log) => {
-      return {
-        eid: employeeId,
-        intime: this.createDate(log.in),
-        outtime: this.createDate(log.out),
-      } as TimeLog;
-    });
+    const workingDays = data.rules.workingDaysInMonth || 30;
+    const allLogs: TimeLog[] = [];
 
-    return this.repo.save(logs);
+    const startDate = new Date();
+    startDate.setHours(0, 0, 0, 0);
+
+    for (let day = 0; day < workingDays; day++) {
+      const currentDate = new Date(startDate);
+      currentDate.setDate(startDate.getDate() + day);
+
+      for (const log of dataset.logs) {
+        allLogs.push({
+          eid: employeeId,
+          intime: this.createDateForDay(currentDate, log.in),
+          outtime: this.createDateForDay(currentDate, log.out),
+        } as TimeLog);
+      }
+    }
+
+    return this.repo.save(allLogs);
   }
 
-  // 🔹 Attendance calculation ke liye (UNCHANGED)
   async getTotalWorkedHours(eid: number) {
     const logs = await this.repo.find({ where: { eid } });
 

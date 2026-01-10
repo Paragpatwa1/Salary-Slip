@@ -1,29 +1,34 @@
 import { Module } from '@nestjs/common';
 import { TypeOrmModule } from '@nestjs/typeorm';
+import { ConfigModule } from '@nestjs/config';
 
 import { EmployeeModule } from './employee/employee.module';
 import { TimeLogModule } from './timelog/timelog.module';
 import { SalaryModule } from './salary/salary.module';
-import { ConfigModule } from './config/config.module';
 import { AttendanceModule } from './attendance/attendance.module';
 
 @Module({
   imports: [
+    // .env loader
+    ConfigModule.forRoot({
+      isGlobal: true,
+    }),
+
+    // PostgreSQL
     TypeOrmModule.forRoot({
       type: 'postgres',
-      host: 'localhost',
-      port: 5432,
-      username: 'postgres',
-      password: '12345',
-      database: 'salary_db',
+      host: process.env.DB_HOST,
+      port: Number(process.env.DB_PORT),
+      username: process.env.DB_USERNAME,
+      password: process.env.DB_PASSWORD,
+      database: process.env.DB_NAME,
       autoLoadEntities: true,
-      synchronize: true, // ❌ production me false
+      synchronize: true,
     }),
 
     EmployeeModule,
     TimeLogModule,
-    ConfigModule,       // ✅ ADD
-    AttendanceModule,   // ✅ ADD
+    AttendanceModule,
     SalaryModule,
   ],
 })
