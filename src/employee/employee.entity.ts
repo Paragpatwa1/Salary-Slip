@@ -1,17 +1,16 @@
-// employee.entity.ts
 import { Entity, Column, PrimaryGeneratedColumn } from 'typeorm';
 
 @Entity('employee')
 export class Employee {
   @PrimaryGeneratedColumn()
-  id: number;
+  id!: number;
 
   @Column()
-  name: string;
+  name!: string;
 
   @Column('decimal')
-  salary: number;
+  salary!: number;
 
   @Column({ default: false })
-  is_pf_applicable: boolean;
+  is_pf_applicable!: boolean;
 }

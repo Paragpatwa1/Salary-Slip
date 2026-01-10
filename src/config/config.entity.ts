@@ -3,11 +3,11 @@ import { Entity, Column, PrimaryGeneratedColumn } from 'typeorm';
 @Entity('configure')
 export class Config {
   @PrimaryGeneratedColumn()
-  id: number;
+  id!: number;
 
   @Column()
-  settings: string;
+  settings!: string;
 
   @Column()
-  value: string;
+  value!: string;
 }

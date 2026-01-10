@@ -40,9 +40,9 @@ export class SalaryService {
     const totalSalary = emp.salary;
 
     const baseSalary = totalSalary * 0.4; // 40%
-    const hra = baseSalary * 0.4;         // 40% of base
-    const ta = baseSalary * 0.1;          // 10% of base
-    const da = baseSalary * 0.15;         // 15% of base
+    const hra = baseSalary * 0.4; // 40% of base
+    const ta = baseSalary * 0.1; // 10% of base
+    const da = baseSalary * 0.15; // 15% of base
 
     // -------------------------------
     // 4️⃣ BONUS
@@ -74,8 +74,7 @@ export class SalaryService {
     // -------------------------------
     // 6️⃣ FINAL NET SALARY
     // -------------------------------
-    const netSalary =
-      totalSalary - pf - professionalTax - leaveDeduction;
+    const netSalary = totalSalary - pf - professionalTax - leaveDeduction;
 
     // -------------------------------
     // 7️⃣ ROUNDING (2 decimal places)
